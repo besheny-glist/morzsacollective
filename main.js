@@ -1,0 +1,120 @@
+// The six original Figma silhouettes and letter masks retain their native geometry.
+const geometry = [
+  [0,15.065,238.699,412.967,56.485,122.153,134.294,237.082],
+  [221.104,87.313,199.366,350.347,299.705,134.758,81.188,188.645],
+  [417.162,40.309,227.308,384.887,476.448,128.279,97.851,210.255],
+  [624.199,0,232.94,394.56,670.810,53.56,107.717,204.855],
+  [823.461,84.667,241.607,384.786,869.506,144.986,110.637,236.649],
+  [1013.730,57.442,266.268,435.469,1098.923,143.877,105.575,237.243],
+];
+const world = document.querySelector('.balloon-world');
+const stage = document.querySelector('.balloon-stage');
+const hero = document.querySelector('.hero');
+const announcement = document.querySelector('.announcement');
+const about = document.querySelector('.about');
+const toggle = document.querySelector('.motion-toggle');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = preference.matches;
+const bodies = geometry.map(([x,y,w,h,lx,ly,lw,lh],i) => {
+  const el=document.createElement('div'); el.className='balloon';
+  el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const silhouette=document.createElement('img'); silhouette.src=`./assets/balloon-${i}.svg`;silhouette.alt='';el.append(silhouette);
+  // Clip the unchanged six-letter source into its original six design slots.
+  const clip=document.createElement('div');clip.className='letter-window';
+  clip.style.cssText=`left:${lx-x}px;top:${ly-y}px;width:${lw}px;height:${lh}px`;
+  const letters=document.createElement('img');letters.src='./assets/letters.svg';letters.alt='';
+  letters.style.cssText=`left:${56.485-lx}px;top:${53.56-ly}px`;
+  clip.append(letters);el.append(clip);
+  if(i===5){const crumbs=document.createElement('img');crumbs.className='crumbs';crumbs.src='./assets/crumbs.svg';crumbs.alt='';crumbs.style.cssText=`left:${1071.82-x}px;top:${35.461-y}px`;el.append(crumbs);}
+  world.append(el);
+  return {el,x,y,w,h,dx:0,dy:paused?0:-1100-i*65,vx:0,vy:0,angle:0,spin:0};
+});
+let scale=1, scroll=window.scrollY, previous=0, elapsed=0, clock=1, frame;
+const pointer={x:-9999,y:-9999,vx:0,vy:0,time:0};
+const mobileLayout=[[0,0],[220,90],[447,8],[0,365],[218,435],[438,365]];
+function resize(){
+  const mobile=innerWidth<=600;
+  scale=innerWidth/(mobile?680:1280);
+  world.style.transform=`scale(${scale})`;
+  world.style.width=mobile?'680px':'1280px';
+  world.style.height=mobile?'820px':'493px';
+  bodies.forEach((b,i)=>{
+    [b.x,b.y]=mobile?mobileLayout[i]:geometry[i];
+    b.el.style.left=`${b.x}px`;b.el.style.top=`${b.y}px`;
+  });
+  const crumbs=document.querySelector('.crumbs');
+  (mobile?bodies[2]:bodies[5]).el.append(crumbs);
+  crumbs.style.left=mobile?'130px':`${1071.82-geometry[5][0]}px`;
+  crumbs.style.top=mobile?'-38px':`${35.461-geometry[5][1]}px`;
+}
+resize();addEventListener('resize',resize,{passive:true});
+addEventListener('pointermove',e=>{
+  const rect=stage.getBoundingClientRect(),now=performance.now();
+  const x=(e.clientX-rect.left)/scale,y=(e.clientY-rect.top)/scale;
+  const dt=Math.max(16,now-pointer.time);
+  pointer.vx=Math.max(-1200,Math.min(1200,(x-pointer.x)/dt*1000));
+  pointer.vy=Math.max(-1200,Math.min(1200,(y-pointer.y)/dt*1000));
+  pointer.x=x;pointer.y=y;pointer.time=now;
+},{passive:true});
+addEventListener('pointerout',e=>{if(!e.relatedTarget)pointer.x=-9999;});
+addEventListener('scroll',()=>{if(paused)drawScroll();},{passive:true});
+function drawScroll(){
+  const target=window.scrollY;scroll=paused?target:scroll+(target-scroll)*.11;
+  const progress=Math.min(1,Math.max(0,scroll/(hero.offsetHeight*.8)));
+  announcement.style.transform=`translate3d(0,${scroll*.13}px,0)`;
+  announcement.style.opacity=String(1-progress*.85);
+  stage.style.transform=`translate3d(0,${-scroll*.055}px,0)`;
+  const rect=about.getBoundingClientRect();const reveal=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight*.28)));
+  about.style.opacity=paused?'1':String(reveal);
+  about.style.transform=`translate3d(0,${paused?0:(1-reveal)*32}px,0)`;
+}
+function render(){for(const b of bodies)b.el.style.transform=`translate3d(${b.dx}px,${b.dy}px,0) rotate(${b.angle}deg)`;}
+function simulate(dt,now){
+  for(let i=0;i<bodies.length;i++){
+    const b=bodies[i];if(elapsed<i*.09)continue;
+    // Spring gravity settles each letter into the storyboard rather than a random heap.
+    b.vy+=(-b.dy*13-b.vy*5.7)*dt;
+    b.vx+=(-b.dx*9-b.vx*3.4)*dt;
+    const dx=b.x+b.w/2+b.dx-pointer.x,dy=b.y+b.h/2+b.dy-pointer.y;
+    const d=Math.hypot(dx,dy),reach=190;
+    if(d<reach&&now-pointer.time<180&&elapsed>1){
+      const push=(1-d/reach);const inv=1/Math.max(d,1);
+      b.vx+=(dx*inv*1900+pointer.vx*3)*push*dt;
+      b.vy+=(dy*inv*1400+pointer.vy*2.4)*push*dt;
+      b.spin+=(pointer.vx*.12+dx*inv*35)*push*dt;
+    }
+    b.spin+=(-b.angle*14-b.spin*4.5)*dt;
+    b.angle+=b.spin*dt;b.dx+=b.vx*dt;b.dy+=b.vy*dt;
+    // Low-amplitude breathing after the entrance.
+    if(elapsed>2)b.vy+=Math.sin(clock*1.1+i*1.4)*2.8*dt;
+    b.dx=Math.max(-140,Math.min(140,b.dx));b.angle=Math.max(-24,Math.min(24,b.angle));
+  }
+  for(let i=0;i<bodies.length-1;i++){
+    const a=bodies[i],b=bodies[i+1];
+    const dx=(b.x+b.w/2+b.dx)-(a.x+a.w/2+a.dx);
+    const dy=(b.y+b.h/2+b.dy)-(a.y+a.h/2+a.dy);
+    const gap=(a.w+b.w)*.38;
+    if(Math.abs(dy)<150&&dx>0&&dx<gap){const force=(gap-dx)*11*dt;a.vx-=force;b.vx+=force;}
+  }
+}
+const phrases=[...document.querySelectorAll('.phrase')];
+function drawHeadline(){
+  const cycle=clock%8,second=cycle>=4,part=cycle%4;
+  const t=Math.max(0,Math.min(1,part/.95));const ease=1-Math.pow(1-t,4);
+  const incoming=second?1:0,outgoing=1-incoming;
+  phrases[incoming].style.cssText=`transform:translateY(${(1-ease)*105}%) rotateX(${(1-ease)*35}deg);opacity:${ease};filter:blur(${(1-ease)*7}px)`;
+  phrases[outgoing].style.cssText=`transform:translateY(${-ease*105}%) rotateX(${-ease*35}deg);opacity:${1-ease};filter:blur(${ease*7}px)`;
+}
+function tick(now){
+  const dt=Math.min((now-previous)/1000||.016,1/30);previous=now;
+  if(!paused){clock+=dt;elapsed+=dt;for(let j=0;j<2;j++)simulate(dt/2,now);render();drawHeadline();drawScroll();}
+  frame=requestAnimationFrame(tick);
+}
+function setPaused(value){
+  paused=value;document.body.classList.toggle('paused',paused);
+  toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');toggle.firstElementChild.textContent=paused?'▷':'Ⅱ';
+  if(paused){phrases[0].style.cssText='transform:none;opacity:1;filter:none';phrases[1].style.cssText='transform:translateY(110%);opacity:0;filter:none';for(const b of bodies){b.dx=b.dy=b.angle=b.vx=b.vy=b.spin=0;}render();drawScroll();}
+}
+toggle.addEventListener('click',()=>setPaused(!paused));preference.addEventListener('change',()=>setPaused(preference.matches));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else{previous=performance.now();frame=requestAnimationFrame(tick);}});
+setPaused(paused);render();frame=requestAnimationFrame(tick);
