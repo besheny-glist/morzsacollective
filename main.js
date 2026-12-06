@@ -66,9 +66,9 @@ function pushAt(x,y){
     const force=1-distance/reach;
     // A centered tap still lifts the balloon instead of producing a zero vector.
     const nx=distance>1?dx/distance:0,ny=distance>1?dy/distance:-1;
-    b.vx+=nx*720*force;
-    b.vy+=(ny*560-240)*force;
-    b.spin+=(nx||.35)*95*force;
+    b.vx+=nx*1050*force;
+    b.vy+=(ny*780-340)*force;
+    b.spin+=(nx||.35)*135*force;
   }
 }
 addEventListener('pointerdown',e=>{
@@ -92,9 +92,17 @@ function render(){for(const b of bodies)b.el.style.transform=`translate3d(${b.dx
 function simulate(dt,now){
   for(let i=0;i<bodies.length;i++){
     const b=bodies[i];if(elapsed<i*.09)continue;
-    // Spring gravity settles each letter into the storyboard rather than a random heap.
-    b.vy+=(-b.dy*13-b.vy*5.7)*dt;
-    b.vx+=(-b.dx*9-b.vx*3.4)*dt;
+    // Slowly wandering spring anchors keep the settled letters alive, without
+    // synchronizing them into a wave. Ease this in as the entrance lands.
+    const fade=Math.min(1,Math.max(0,(elapsed-1.6)/2.4));
+    const drift=fade*fade*(3-2*fade);
+    const phase=i*1.73;
+    const targetX=drift*(5*Math.sin(clock*(.63+i*.025)+phase)+2*Math.sin(clock*.31-phase));
+    const targetY=drift*(9*Math.sin(clock*(.79+i*.018)+phase+.8)+3*Math.sin(clock*.37+phase));
+    const targetAngle=drift*(1.9*Math.sin(clock*(.58+i*.021)+phase)+.6*Math.sin(clock*.29-phase));
+    const landed=elapsed>2;
+    b.vy+=((targetY-b.dy)*(landed?10:13)-b.vy*(landed?3.5:5.7))*dt;
+    b.vx+=((targetX-b.dx)*8-b.vx*2.7)*dt;
     const dx=b.x+b.w/2+b.dx-pointer.x,dy=b.y+b.h/2+b.dy-pointer.y;
     const d=Math.hypot(dx,dy),reach=190;
     if(d<reach&&now-pointer.time<180&&elapsed>1){
@@ -103,18 +111,26 @@ function simulate(dt,now){
       b.vy+=(dy*inv*1400+pointer.vy*2.4)*push*dt;
       b.spin+=(pointer.vx*.12+dx*inv*35)*push*dt;
     }
-    b.spin+=(-b.angle*14-b.spin*4.5)*dt;
+    b.spin+=((targetAngle-b.angle)*10-b.spin*3.1)*dt;
     b.angle+=b.spin*dt;b.dx+=b.vx*dt;b.dy+=b.vy*dt;
-    // Low-amplitude breathing after the entrance.
-    if(elapsed>2)b.vy+=Math.sin(clock*1.1+i*1.4)*2.8*dt;
+
     b.dx=Math.max(-140,Math.min(140,b.dx));b.angle=Math.max(-24,Math.min(24,b.angle));
   }
-  for(let i=0;i<bodies.length-1;i++){
-    const a=bodies[i],b=bodies[i+1];
-    const dx=(b.x+b.w/2+b.dx)-(a.x+a.w/2+a.dx);
-    const dy=(b.y+b.h/2+b.dy)-(a.y+a.h/2+a.dy);
-    const gap=(a.w+b.w)*.38;
-    if(Math.abs(dy)<150&&dx>0&&dx<gap){const force=(gap-dx)*11*dt;a.vx-=force;b.vx+=force;}
+  // Soft elliptical contacts transfer a tap between both rows on mobile.
+  // Respect the original overlaps so the resting word keeps its composition.
+  for(let i=0;i<bodies.length-1;i++)for(let j=i+1;j<bodies.length;j++){
+    const a=bodies[i],b=bodies[j];
+    const restX=b.x+b.w/2-a.x-a.w/2,restY=(b.y+b.h/2-a.y-a.h/2)*.55;
+    const dx=restX+b.dx-a.dx,dy=restY+(b.dy-a.dy)*.55;
+    const distance=Math.hypot(dx,dy);
+    const contact=Math.min(Math.hypot(restX,restY)*.94,(a.w+b.w)*.46);
+    if(distance>=contact||distance<.001)continue;
+    const nx=dx/distance,ny=dy/distance;
+    const closing=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny*.55;
+    const impulse=(contact-distance)*35*dt+Math.max(0,-closing)*.48;
+    a.vx-=nx*impulse;b.vx+=nx*impulse;
+    a.vy-=ny*impulse;b.vy+=ny*impulse;
+    a.spin-=nx*impulse*.055;b.spin+=nx*impulse*.055;
   }
 }
 const phrases=[...document.querySelectorAll('.phrase')];
