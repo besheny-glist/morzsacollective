@@ -44,8 +44,8 @@ function resize(){
   });
   const crumbs=document.querySelector('.crumbs');
   (mobile?bodies[2]:bodies[5]).el.append(crumbs);
-  crumbs.style.left=mobile?'130px':`${1071.82-geometry[5][0]}px`;
-  crumbs.style.top=mobile?'-38px':`${35.461-geometry[5][1]}px`;
+  crumbs.style.left=mobile?'8px':`${1071.82-geometry[5][0]}px`;
+  crumbs.style.top=mobile?'-28px':`${35.461-geometry[5][1]}px`;
 }
 resize();addEventListener('resize',resize,{passive:true});
 addEventListener('pointermove',e=>{
@@ -55,6 +55,26 @@ addEventListener('pointermove',e=>{
   pointer.vx=Math.max(-1200,Math.min(1200,(x-pointer.x)/dt*1000));
   pointer.vy=Math.max(-1200,Math.min(1200,(y-pointer.y)/dt*1000));
   pointer.x=x;pointer.y=y;pointer.time=now;
+},{passive:true});
+// A tap supplies an impulse even when there is no preceding pointer movement.
+function pushAt(x,y){
+  if(paused)return;
+  for(const b of bodies){
+    const dx=b.x+b.w/2+b.dx-x,dy=b.y+b.h/2+b.dy-y;
+    const distance=Math.hypot(dx,dy),reach=310;
+    if(distance>=reach)continue;
+    const force=1-distance/reach;
+    // A centered tap still lifts the balloon instead of producing a zero vector.
+    const nx=distance>1?dx/distance:0,ny=distance>1?dy/distance:-1;
+    b.vx+=nx*720*force;
+    b.vy+=(ny*560-240)*force;
+    b.spin+=(nx||.35)*95*force;
+  }
+}
+addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a')||e.isPrimary===false)return;
+  const rect=stage.getBoundingClientRect();
+  pushAt((e.clientX-rect.left)/scale,(e.clientY-rect.top)/scale);
 },{passive:true});
 addEventListener('pointerout',e=>{if(!e.relatedTarget)pointer.x=-9999;});
 addEventListener('scroll',()=>{if(paused)drawScroll();},{passive:true});

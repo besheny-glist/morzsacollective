@@ -15,3 +15,11 @@
  .mobile-about p{font-size:16px;line-height:1.4;margin-bottom:28px}
  .scroll-cue{top:35svh}
 }
+
+/* Keep the cue below the actual text height, including short mobile viewports. */
+.announcement .scroll-cue{top:calc(100% + 42px)}
+@media(max-width:600px){
+ .hero{--balloon-top:max(44svh,calc(18svh + 13.75vw + 148px));height:max(100svh,calc(var(--balloon-top) + 121vw))}
+ .balloon-stage{top:var(--balloon-top)}
+ .announcement .scroll-cue{top:calc(100% + 22px)}
+}
