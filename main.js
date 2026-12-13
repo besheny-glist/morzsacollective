@@ -49,6 +49,7 @@ function resize(){
 }
 resize();addEventListener('resize',resize,{passive:true});
 addEventListener('pointermove',e=>{
+  if(hero.parentElement?.hidden)return;
   const rect=stage.getBoundingClientRect(),now=performance.now();
   const x=(e.clientX-rect.left)/scale,y=(e.clientY-rect.top)/scale;
   const dt=Math.max(16,now-pointer.time);
@@ -58,7 +59,7 @@ addEventListener('pointermove',e=>{
 },{passive:true});
 // A tap supplies an impulse even when there is no preceding pointer movement.
 function pushAt(x,y){
-  if(paused)return;
+  if(paused || hero.parentElement?.hidden)return;
   for(const b of bodies){
     const dx=b.x+b.w/2+b.dx-x,dy=b.y+b.h/2+b.dy-y;
     const distance=Math.hypot(dx,dy),reach=310;
@@ -143,7 +144,7 @@ function drawHeadline(){
 }
 function tick(now){
   const dt=Math.min((now-previous)/1000||.016,1/30);previous=now;
-  if(!paused){clock+=dt;elapsed+=dt;for(let j=0;j<2;j++)simulate(dt/2,now);render();drawHeadline();drawScroll();}
+  if(!paused && !hero.parentElement?.hidden){clock+=dt;elapsed+=dt;for(let j=0;j<2;j++)simulate(dt/2,now);render();drawHeadline();drawScroll();}
   frame=requestAnimationFrame(tick);
 }
 function setPaused(value){
