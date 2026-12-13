@@ -45,6 +45,13 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 $('.scroll-cue').onclick = e => { e.preventDefault(); $('.about').scrollIntoView(); };
+const portraits = $('#people');
+function meetTeam() {
+  portraits.focus({preventScroll:true});
+  portraits.scrollIntoView({behavior:document.body.classList.contains('paused') ? 'instant' : 'auto'});
+}
+$('.meet').onclick = meetTeam;
+const previewing = () => !compact.matches && portraits.getBoundingClientRect().top > 1;
 function fade(el) {
   el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 3);
 }
@@ -65,13 +72,15 @@ people.forEach(({name}, i) => {
   button.setAttribute('aria-label',name);
   button.setAttribute('aria-expanded','false');
   button.innerHTML = `<span class="portrait"><span class="crop"><img alt="" src="./assets/${name.split(' ')[0]}.webp"></span>${caption('name'+i,name,[1,2,3].includes(i))}</span>`;
-  button.onpointerenter = e => {
-    if (e.pointerType === 'mouse' && !compact.matches && !pinned) showProfile(i,false);
+  button.onpointerenter = button.onpointermove = e => {
+    if (e.pointerType === 'mouse' && !compact.matches && !pinned && active !== i && !previewing()) showProfile(i,false);
   };
   button.onpointerleave = e => {
     if (active === i && !pinned && e.pointerType === 'mouse') closeProfile();
   };
   button.onclick = e => {
+    if (previewing() && e.detail) return meetTeam();
+    if (previewing()) portraits.scrollIntoView({behavior:'instant'});
     if (e.pointerType === 'mouse' && e.detail && matchMedia('(hover:hover)').matches && !compact.matches && active===i && !pinned) return;
     if (active === i && pinned) closeProfile();
     else showProfile(i,true);
@@ -178,6 +187,9 @@ gallery.querySelector('.close').onclick = () => gallery.close();
 gallery.onclick = e => { if (e.target === gallery) gallery.close(); };
 
 const translations = {
+  '.team-intro h1':'Művészek és kurátorok közössége vagyunk. Azért fogtunk össze, hogy tartalmas, kísérletező projekteket hozzunk létre, kapcsolatot építsünk közösségekkel, és sokszínűbbé tegyük Budapest kortárs művészeti életét.',
+  '.team-intro p':'Eltérő szakmai és kulturális hátterünk alakítja az alkotás és az együttműködés módját. Mindannyian saját ötleteinkkel, nézőpontunkkal és szakértelmünkkel gazdagítjuk a párbeszédet, teret nyitva a szokatlan megközelítéseknek.',
+  '.meet':'Ismerd meg a MORZSA csapatát!',
   '.phrase.current':'hamarosan',
   '.phrase.next':'január 15.',
   '.sr-only':'MORZSA — nyitás január 15-én',

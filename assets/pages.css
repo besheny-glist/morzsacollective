@@ -60,7 +60,24 @@ address img {width:20px;height:20px;object-fit:contain}
 /* Portrait hit areas stay still while the photographs drift. */
 [data-page=about-us] {--bg:var(--pink);background:var(--bg)}
 body.reading {--bg:#000;color:white}
-#about-us {position:relative;height:100dvh;min-height:540px}
+[data-page=about-us] {position:relative}
+[data-page=about-us] footer {position:absolute}
+.team-intro {
+  display:grid;justify-items:center;align-content:center;min-height:72svh;
+  padding:clamp(78px,11svh,150px) 6vw 0;text-align:center;text-wrap:balance;
+  animation:enter .65s ease-out;
+}
+.team-intro h1 {font-size:clamp(22px,min(2.15vw,4vh),40px);max-width:32em;line-height:1.16}
+.team-intro p {max-width:36em;font-size:clamp(17px,1.45vw,26px);font-weight:300;line-height:1.35;margin:1.3em 0 0}
+.meet {margin-top:clamp(30px,7svh,96px);font:500 clamp(15px,1.22vw,22px) var(--display)}
+.meet::after {
+  content:"";display:block;margin:14px auto 8px;width:18px;height:32px;background:currentColor;
+  clip-path:polygon(45% 0,55% 0,55% 89%,93% 68%,100% 72%,50% 100%,0 72%,7% 68%,45% 89%);
+  animation:invite 1.65s ease-in-out infinite alternate;
+}
+@keyframes invite {from{translate:0 -3px}to{translate:0 6px}}
+.paused .meet::after {animation:none}
+#people {position:relative;height:100dvh;min-height:540px;outline:none}
 .team button {position:absolute;left:var(--x);top:var(--y);width:min(22vw,36vh);aspect-ratio:1.87;translate:-50% -50%;transform:rotate(var(--angle));border-radius:50%;transition:opacity .32s}
 .team button:nth-child(1){--x:21%;--y:30%;--angle:22deg;--delay:-1s}
 .team button:nth-child(2){--x:19%;--y:69%;--angle:-36deg;--delay:-4s}
@@ -121,7 +138,12 @@ body:not(.locked) .bio button {display:none}
 
 [data-person="2"] .why.long {left:76%;width:46%;--tilt:3deg;height:36%}
 @media(max-width:900px),(max-aspect-ratio:11/10){
-  #about-us {height:auto;min-height:100dvh;padding:78px 0 64px}
+  .team-intro {min-height:75svh;padding-inline:7vw}
+  .team-intro h1 {font-size:clamp(18px,5.1vw,30px)}
+  .team-intro p {font-size:clamp(15px,4vw,20px)}
+  .meet {margin-top:clamp(28px,5svh,64px)}
+  .reading .team-intro {display:none}
+  #people {height:auto;min-height:100dvh;padding:78px 0 64px}
   .team {display:grid;gap:18vw}
   .team button {position:relative;translate:none;top:auto;left:auto;width:60vw;margin-left:8%}
   .team button:nth-child(2),.team button:nth-child(5) {margin-left:39%}
