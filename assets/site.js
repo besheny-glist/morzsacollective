@@ -1,7 +1,7 @@
 import { people, hungarian, exhibition, exhibitionHU } from './content.js';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const menu = $('.menu'), burger = $('.burger'), nav = $('#links');
+const burger = $('.burger'), nav = $('#links');
 const team = $('.team'), profile = $('.profile'), gallery = $('dialog');
 let hu = localStorage.getItem('language') === 'hu';
 const tr = (en, magyar) => hu ? magyar : en;
@@ -14,7 +14,7 @@ function toggleMenu(open) {
 }
 burger.onclick = () => toggleMenu(nav.hidden);
 document.addEventListener('click', e => {
-  if (!menu.contains(e.target) || e.target.closest('a')) toggleMenu(false);
+  if (!e.target.closest('.menu,.motion-toggle') || e.target.closest('a')) toggleMenu(false);
 });
 document.addEventListener('keydown', e => {
   if (gallery.open) {
