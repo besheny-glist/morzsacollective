@@ -78,12 +78,26 @@ people.forEach(({name}, i) => {
   };
   team.append(button);
 });
+function randomDrift(el, direction) {
+  const period = 5.5 + Math.random() * 3.5;
+  const signed = max => (Math.random() < .5 ? -1 : 1) * max * (.5 + Math.random() * .5);
+  el.style.setProperty('--period', period + 's');
+  // Start mid-swing during expansion so there is no delayed jump.
+  el.style.setProperty('--phase', -period * (.15 + Math.random() * .5) + 's');
+  el.style.setProperty('--spin', direction * (.8 + Math.random() * .5) + 'deg');
+  el.style.setProperty('--dx', signed(.6) + '%');
+  el.style.setProperty('--dy', signed(2) + '%');
+}
 function showProfile(i, lock) {
   if (active < 0) savedY = scrollY;
   active = i;
   pinned = lock;
   const texts = hu ? hungarian[i] : people[i].en;
+  // Always start one of the three ovals in the opposite direction.
+  const counter = Math.floor(Math.random() * texts.length);
+  const direction = Math.random() < .5 ? -1 : 1;
   all('.bubble').forEach((el,j) => {
+    randomDrift(el, j === counter ? -direction : direction);
     el.querySelector('p').textContent = texts[j];
     el.classList.toggle('long', texts[j].length > 260);
   });

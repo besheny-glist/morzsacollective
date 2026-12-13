@@ -86,8 +86,16 @@ body.reading {--bg:#000;color:white}
 .reading .team button[aria-expanded=false] {opacity:0;pointer-events:none}
 .reading .team button[aria-expanded=true] {z-index:2}
 .profile {position:absolute;inset:0;pointer-events:none;color:black}
-.bubble {position:absolute;display:grid;place-items:center;text-align:center;translate:-50% -50%;isolation:isolate;animation:appear .38s both}
-.bubble:before {content:"";position:absolute;inset:0;background:var(--fill);border-radius:50%;rotate:var(--tilt);z-index:-1;animation:expand .62s cubic-bezier(.2,.82,.22,1.13) both,float 8s 1s ease-in-out alternate infinite}
+.bubble {position:absolute;display:grid;place-items:center;text-align:center;translate:-50% -50%;isolation:isolate;animation:appear .38s var(--reveal,0s) both}
+.bubble:before {
+  content:"";position:absolute;inset:0;background:var(--fill);border-radius:50%;rotate:var(--tilt);z-index:-1;
+  animation:expand .62s var(--reveal,0s) cubic-bezier(.2,.82,.22,1.13) both,
+            drift var(--period) var(--phase) ease-in-out alternate infinite;
+}
+@keyframes drift {
+  from {transform:translate(calc(-1 * var(--dx)),calc(-1 * var(--dy))) rotate(calc(-1 * var(--spin)))}
+  to {transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}
+}
 @keyframes appear {from{opacity:0}}
 @keyframes expand {from{scale:.06;opacity:0}}
 .bubble p {font-size:clamp(12px,min(1.16vw,1.88vh),21px);line-height:1.22;font-weight:300;width:65%;margin:0;text-wrap:balance}
@@ -95,8 +103,8 @@ body.reading {--bg:#000;color:white}
 .why {--fill:var(--pink);--tilt:17deg;width:36%;height:26%;left:77%;top:32%}
 .hobbies {--fill:var(--grey);--tilt:16deg;width:24%;height:19%;left:74%;top:78%}
 .bubble[data-label]:after {content:attr(data-label);position:absolute;top:103%;color:white;font:500 clamp(12px,1.25vw,22px) var(--display);rotate:var(--tilt)}
-.why:before,.why {animation-delay:.09s,1s}
-.hobbies:before,.hobbies {animation-delay:.17s,1s}
+.why {--reveal:.09s}
+.hobbies {--reveal:.17s}
 .why.long {width:49%;height:32%;left:70%;--tilt:9deg}
 .why.long p {font-size:clamp(11px,min(1.02vw,1.65vh),18px);width:69%}
 [data-person="1"],[data-person="2"],[data-person="4"] {--bio-y:27%;--why-y:69%;--hobby-y:25%}
