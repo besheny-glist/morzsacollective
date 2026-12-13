@@ -187,8 +187,8 @@ gallery.querySelector('.close').onclick = () => gallery.close();
 gallery.onclick = e => { if (e.target === gallery) gallery.close(); };
 
 const translations = {
-  '.team-intro h1':'Művészek és kurátorok közössége vagyunk. Azért fogtunk össze, hogy tartalmas, kísérletező projekteket hozzunk létre, kapcsolatot építsünk közösségekkel, és sokszínűbbé tegyük Budapest kortárs művészeti életét.',
-  '.team-intro p':'Eltérő szakmai és kulturális hátterünk alakítja az alkotás és az együttműködés módját. Mindannyian saját ötleteinkkel, nézőpontunkkal és szakértelmünkkel gazdagítjuk a párbeszédet, teret nyitva a szokatlan megközelítéseknek.',
+  '.team-intro h1':'Művészek és kurátorok közössége vagyunk.',
+  '.team-intro p':'Azért fogtunk össze, hogy tartalmas, kísérletező projekteket hozzunk létre, kapcsolatot építsünk közösségekkel, és sokszínűbbé tegyük Budapest kortárs művészeti életét. Eltérő szakmai és kulturális hátterünk alakítja az alkotás és az együttműködés módját. Mindannyian saját ötleteinkkel, nézőpontunkkal és szakértelmünkkel gazdagítjuk a párbeszédet, teret nyitva a szokatlan megközelítéseknek.',
   '.meet':'Ismerd meg a MORZSA csapatát!',
   '.phrase.current':'hamarosan',
   '.phrase.next':'január 15.',
