@@ -38,9 +38,8 @@
         <p>We bring contemporary art into everyday life, creating opportunities for unexpected encounters with art outside traditional exhibition spaces. Working with a display window in a local market, we explore how art can become part of the everyday rhythms of the city. Through exhibitions and collaborative projects, we make room for artistic experimentation, exchange, and dialogue.</p>
         <address>
           <a href="mailto:morzsacollective@gmail.com"><img src="./assets/mail.svg" alt="">morzsacollective@gmail.com</a>
-          <a href="https://www.instagram.com/morzsa.collective/"><img src="./assets/instagram.svg" alt="">morzsa.collective</a>
+          <a href="https://www.instagram.com/morzsacollective/"><img src="./assets/instagram.svg" alt="">morzsacollective</a>
         </address>
-        <small>MORZSA ©2027</small>
       </div>
     </section>
   </main>
@@ -53,9 +52,23 @@
     <div id="people" tabindex="-1">
       <div class="team"></div>
       <div class="profile" hidden>
-        <div class="bubble bio"><p></p><button class="close" aria-label="Close profile">×</button></div>
-        <div class="bubble why"><p></p></div>
-        <div class="bubble hobbies"><p></p></div>
+        <div class="bubble bio"><div class="oval"></div><p></p><button class="close" aria-label="Close profile">×</button></div>
+        <div class="bubble why">
+        <div class="oval">
+          <svg aria-hidden="true">
+            <path id="why-arc" fill="none"/>
+            <text text-anchor="middle" dy="1.1em"><textPath href="#why-arc" startOffset="50%"></textPath></text>
+          </svg>
+        </div>
+        <p></p></div>
+        <div class="bubble hobbies">
+        <div class="oval">
+          <svg aria-hidden="true">
+            <path id="hobbies-arc" fill="none"/>
+            <text text-anchor="middle" dy="1.1em"><textPath href="#hobbies-arc" startOffset="50%"></textPath></text>
+          </svg>
+        </div>
+        <p></p></div>
       </div>
     </div>
   </main>
@@ -77,7 +90,13 @@
       </article>
     </div>
   </main>
-  <footer hidden>MORZSA ©2027</footer>
+  <footer>
+    <span>MORZSA ©2027</span>
+    <button class="credits" aria-expanded="false" aria-controls="authors">
+      <span>MADE BY E<span class="dot">.</span> x V<span class="dot">.</span></span>
+      <span id="authors" hidden>EKATERINA EGOROVA<br>VLADA YERSHOV</span>
+    </button>
+  </footer>
   <dialog aria-label="It Socks, Blau">
     <button class="close" aria-label="Close gallery"></button>
     <img alt="">

@@ -1,4 +1,5 @@
 import { people, hungarian, exhibition, exhibitionHU } from './content.js';
+import './worm.js';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const burger = $('.burger'), nav = $('#links');
@@ -7,6 +8,12 @@ let hu = localStorage.getItem('language') === 'hu';
 const tr = (en, magyar) => hu ? magyar : en;
 const compact = matchMedia('(max-width: 900px), (max-aspect-ratio: 11/10)');
 let active = -1, pinned = false, savedY = 0;
+const credits = $('.credits');
+function toggleCredits(open) {
+  credits.setAttribute('aria-expanded', open);
+  $('#authors').hidden = !open;
+}
+credits.onclick = () => toggleCredits($('#authors').hidden);
 
 function toggleMenu(open) {
   nav.hidden = !open;
@@ -14,6 +21,7 @@ function toggleMenu(open) {
 }
 burger.onclick = () => toggleMenu(nav.hidden);
 document.addEventListener('click', e => {
+  if (!credits.contains(e.target)) toggleCredits(false);
   if (!e.target.closest('.menu,.motion-toggle') || e.target.closest('a')) toggleMenu(false);
 });
 document.addEventListener('keydown', e => {
@@ -21,7 +29,8 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') move(-1);
     if (e.key === 'ArrowRight') move(1);
   } else if (e.key === 'Escape') {
-    if (!nav.hidden) { toggleMenu(false); burger.focus(); }
+    if (!$('#authors').hidden) { toggleCredits(false); credits.focus(); }
+    else if (!nav.hidden) { toggleMenu(false); burger.focus(); }
     else closeProfile();
   }
 });
@@ -31,9 +40,8 @@ function route() {
   if (gallery.open) gallery.close();
   all('main').forEach(m => m.hidden = m !== page);
   document.body.dataset.page = page.id;
-  $('footer').hidden = page.id === 'home';
+  toggleCredits(false);
   all('nav a').forEach(a => {
-    a.hidden = a.hash === '#home' && page.id === 'home';
     a.setAttribute('aria-current', a.hash === '#'+page.id ? 'page' : 'false');
   });
   window.scrollTo({top:0, behavior:'instant'});
@@ -53,6 +61,7 @@ function meetTeam() {
 $('.meet').onclick = meetTeam;
 const previewing = () => !compact.matches && portraits.getBoundingClientRect().top > 1;
 function fade(el) {
+  el.classList.toggle('above', el.scrollTop > 3);
   el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 3);
 }
 all('.reader,#whats-on').forEach(el => {
@@ -61,6 +70,16 @@ all('.reader,#whats-on').forEach(el => {
   new ResizeObserver(() => fade(el)).observe(el);
 });
 document.fonts.ready.then(() => all('.reader,#whats-on').forEach(fade));
+
+// Match each lower half-ellipse as translations and breakpoints resize the bubble.
+const captionSize = new ResizeObserver(entries => {
+  for (const {target, contentRect:{width, height}} of entries) {
+    if (!width || !height) continue;
+    target.querySelector('path').setAttribute('d',
+      `M0 ${height/2} A${width/2} ${height/2} 0 0 0 ${width} ${height/2}`);
+  }
+});
+all('.oval svg').forEach(svg => captionSize.observe(svg));
 
 // Curved captions live outside the clipped photo and rotate with its contour.
 function caption(id, label, above = false) {
@@ -208,8 +227,8 @@ function render() {
   all('.languages button').forEach(b => b.setAttribute('aria-pressed', b.lang===document.documentElement.lang));
   Object.entries(translations).forEach(([s,v],i) => $(s).textContent = tr(originals[i],v));
   $('.location').firstChild.data = tr('Fény Utca Market','Fény utcai piac');
-  $('.why').dataset.label = tr('what brought you to morzsa?', 'mi hozott a morzsához?');
-  $('.hobbies').dataset.label = tr('hobbies & interests','hobbi és érdeklődés');
+  $('.why textPath').textContent = tr('what brought you to morzsa?', 'mi hozott a morzsához?');
+  $('.hobbies textPath').textContent = tr('hobbies & interests','hobbi és érdeklődés');
   all('.prev').forEach(b => b.ariaLabel=tr('Previous image','Előző kép'));
   all('.next-photo').forEach(b => b.ariaLabel=tr('Next image','Következő kép'));
   drawGallery();
