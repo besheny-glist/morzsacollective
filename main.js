@@ -25,13 +25,15 @@ const bodies = geometry.map(([x,y,w,h,lx,ly,lw,lh],i) => {
   const letters=document.createElement('img');letters.src='./assets/letters.svg';letters.alt='';
   letters.style.cssText=`left:${56.485-lx}px;top:${53.56-ly}px`;
   clip.append(letters);el.append(clip);
-  if(i===5){const crumbs=document.createElement('img');crumbs.className='crumbs';crumbs.src='./assets/crumbs.svg';crumbs.alt='';crumbs.style.cssText=`left:${1071.82-x}px;top:${35.461-y}px`;el.append(crumbs);}
   world.append(el);
   return {el,x,y,w,h,dx:0,dy:paused?0:-1100-i*65,vx:0,vy:0,angle:0,spin:0};
 });
 let scale=1, scroll=window.scrollY, previous=0, elapsed=0, clock=1, frame;
 const pointer={x:-9999,y:-9999,vx:0,vy:0,time:0};
 const mobileLayout=[[0,0],[220,90],[447,8],[0,365],[218,435],[438,365]];
+const crumbs=document.createElement('img');
+crumbs.className='crumbs';
+crumbs.alt='';
 function resize(){
   const mobile=innerWidth<=600;
   scale=innerWidth/(mobile?680:1280);
@@ -42,9 +44,11 @@ function resize(){
     [b.x,b.y]=mobile?mobileLayout[i]:geometry[i];
     b.el.style.left=`${b.x}px`;b.el.style.top=`${b.y}px`;
   });
-  const crumbs=document.querySelector('.crumbs');
-  (mobile?bodies[2]:bodies[5]).el.append(crumbs);
-  crumbs.style.left=mobile?'8px':`${1071.82-geometry[5][0]}px`;
+  const anchor=mobile?bodies[2].el:bodies[5].el;
+  if(crumbs.parentElement===anchor) return;
+  anchor.append(crumbs);
+  crumbs.src=mobile?'./assets/crumbs-mobile.svg':'./assets/crumbs.svg';
+  crumbs.style.left=mobile?'-8px':`${1071.82-geometry[5][0]}px`;
   crumbs.style.top=mobile?'-28px':`${35.461-geometry[5][1]}px`;
 }
 resize();addEventListener('resize',resize,{passive:true});

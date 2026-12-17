@@ -98,6 +98,12 @@ body.reading {--bg:#000;color:white}
   animation:invite 1.65s ease-in-out infinite alternate;
 }
 @keyframes invite {from{translate:0 -3px}to{translate:0 6px}}
+@media(min-width:901px) and (min-aspect-ratio:11/10) {
+  .meet::after {
+    width:1px;height:24px;clip-path:none;background:rgb(0 0 0 / 50%);
+    transform-origin:top;animation:cue 2.4s ease-in-out infinite;
+  }
+}
 .paused .meet::after {animation:none}
 #people {position:relative;height:100dvh;min-height:540px;outline:none}
 .team button {position:absolute;left:var(--x);top:var(--y);width:min(22vw,36vh);aspect-ratio:1.87;translate:-50% -50%;transform:rotate(var(--angle));border-radius:50%;transition:opacity .32s}
@@ -154,7 +160,7 @@ body.reading {--bg:#000;color:white}
 [data-person="3"] .why,[data-person="5"] .why {left:27%;top:24%;--tilt:-5deg}
 [data-person="3"] .bio,[data-person="5"] .bio {left:62%;top:70%;--tilt:5deg}
 [data-person="3"] .hobbies,[data-person="5"] .hobbies {left:18%;top:73%}
-.close {font:300 30px Inter,sans-serif;border:1px solid;border-radius:50%;width:40px;height:40px;color:black;background:white;position:absolute;top:0;right:13%;pointer-events:auto}
+.close {border:1px solid;border-radius:50%;width:40px;height:40px;color:black;background:white;position:absolute;top:0;right:13%;pointer-events:auto}
 body:not(.locked) .bio button {display:none}
 .paused .portrait,.paused .oval {animation:none}
 
@@ -205,11 +211,11 @@ dialog {width:100%;height:100dvh;max-width:none;max-height:none;background:#000;
 dialog[open] {display:grid;place-items:center;animation:enter .3s}
 dialog img {max-height:88dvh;max-width:100%;animation:enter .3s}
 dialog .close {top:14px;right:14px;z-index:1}
-dialog .close::before,dialog .close::after {
+.close::before,.close::after {
   content:"";position:absolute;inset:0;margin:auto;width:18px;height:2px;
   background:currentColor;transform:rotate(45deg);
 }
-dialog .close::after {transform:rotate(-45deg)}
+.close::after {transform:rotate(-45deg)}
 output {position:absolute;bottom:2vh;font-size:13px}
 #whats-on {display:grid;grid-template-columns:10% 46% 44%;height:100dvh}
 aside {font-size:clamp(11px,.94vw,17px);display:flex;flex-direction:column;padding:11vh 1vw 16px var(--edge);gap:4vh}
@@ -224,6 +230,7 @@ aside div:nth-child(2){margin-top:auto}
 @media(min-width:951px) and (min-aspect-ratio:4/5){
   #whats-on {grid-template-columns:max(10%,130px) 1fr 44%}
   #whats-on aside {padding-bottom:54px}
+  [data-page=whats-on] footer {padding-inline:var(--edge)}
 }
 dl {font-size:clamp(11px,.94vw,18px);letter-spacing:0;border-top:1px solid;margin:1.4em 0 2.4em}
 dl div {display:grid;grid-template-columns:32% auto;border-bottom:1px solid;padding:1.3em 0;gap:4px}
