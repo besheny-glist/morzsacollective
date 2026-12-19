@@ -22,13 +22,13 @@ body {transition:background .42s,color .32s}
 .burger::before,.burger::after {content:"";background:currentColor;width:30px;height:3px;border-radius:4px}
 .burger[aria-expanded=true] {background:url('./menu-close.svg') center no-repeat}
 .burger[aria-expanded=true]::before,.burger[aria-expanded=true]::after {display:none}
-.menu:has(nav:not([hidden])) {width:var(--panel-width);height:172px;color:black}
+.menu:has(nav:not([hidden])) {width:var(--panel-width);height:auto;color:black}
 .menu:has(nav:not([hidden]))::before {
   content:"";position:absolute;inset:0;background:white;border:1px solid black;border-radius:5px;
   transform-origin:calc(100% - 26px) 22px;animation:open-menu .29s cubic-bezier(.2,.8,.2,1);
 }
 @keyframes open-menu {from{opacity:0;scale:.76 .48}}
-#links {position:absolute;inset:44px 12px 8px;display:grid;grid-template-rows:repeat(4,1fr);animation:enter .22s .08s both}
+#links {position:relative;padding:44px 12px 8px;display:grid;grid-auto-rows:30px;animation:enter .22s .08s both}
 #links a {display:flex;align-items:center;justify-content:flex-end;text-underline-offset:2px}
 .menu:has(nav[hidden]) + .motion-toggle {display:none}
 .motion-toggle {position:fixed;bottom:46px;left:var(--edge);z-index:5;font-size:15px;width:36px;height:36px;border-radius:50%;background:white;color:black;border:1px solid}
@@ -67,7 +67,8 @@ address img {width:20px;height:20px;object-fit:contain}
   .menu {top:10px;right:6px;--panel-width:calc(100% - 15px)}
   .languages:has(+ .menu nav:not([hidden])) {visibility:hidden}
   .hero {transition:translate .3s ease}
-  .menu:has(nav:not([hidden])) ~ #home .hero {translate:0 max(0px,calc(194px - 18svh))}
+  body:has(#links a[href="#archive"][hidden]) {--menu-bottom:164px}
+  .menu:has(nav:not([hidden])) ~ #home .hero {translate:0 max(0px,calc(var(--menu-bottom,194px) - 18svh))}
 }
 @media(max-width:600px){
   .hero {--top:max(44svh,calc(18svh + 13.75vw + 148px));height:calc(var(--top) + 121vw)}
@@ -93,16 +94,8 @@ body.reading {--bg:#000;color:white}
 }
 .meet {margin:clamp(28px,5svh,64px) auto 0}
 .meet::after {
-  content:"";display:block;margin:14px auto 8px;width:18px;height:32px;background:currentColor;
-  clip-path:polygon(45% 0,55% 0,55% 89%,93% 68%,100% 72%,50% 100%,0 72%,7% 68%,45% 89%);
-  animation:invite 1.65s ease-in-out infinite alternate;
-}
-@keyframes invite {from{translate:0 -3px}to{translate:0 6px}}
-@media(min-width:901px) and (min-aspect-ratio:11/10) {
-  .meet::after {
-    width:1px;height:24px;clip-path:none;background:rgb(0 0 0 / 50%);
-    transform-origin:top;animation:cue 2.4s ease-in-out infinite;
-  }
+  content:"";display:block;margin:14px auto 8px;width:1px;height:24px;
+  background:rgb(0 0 0 / 50%);transform-origin:top;animation:cue 2.4s ease-in-out infinite;
 }
 .paused .meet::after {animation:none}
 #people {position:relative;height:100dvh;min-height:540px;outline:none}

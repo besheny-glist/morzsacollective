@@ -35,6 +35,9 @@ document.addEventListener('keydown', e => {
   }
 });
 function route() {
+  if (location.hash === '#archive' && $('nav a[href="#archive"]').hidden) {
+    history.replaceState(history.state, '', '#whats-on');
+  }
   const page = all('main').find(m => '#'+m.id === location.hash) || $('#home');
   closeProfile();
   if (gallery.open) gallery.close();
