@@ -251,7 +251,7 @@ function render() {
     <h2>${tr('artist/s bio','a művészekről')}</h2><p>${bio}</p>
     ${rows([['Instagram','<a href="https://www.instagram.com/blau_textile/">@blau_textile</a>'],[tr('Website','Weboldal'),'<a href="https://www.blautekstilkunst.dk/">www.blautekstilkunst.dk</a>']])}
     <h2>${tr('events & programme','programok')}</h2>
-    ${rows([[tr('Opening of the exhibition “It Socks”','Az „It Socks” megnyitója'),tr('January 15, 18:00','január 15., 18:00')],[tr('Opening Tour','Tárlatvezetés'),tr('TBD','Később')],[tr('Curators Talk','Kurátori beszélgetés'),tr('TBD','Később')],[tr('Closing Event','Finisszázs'),tr('March 14','március 14.')]])}`;
+    ${rows([[tr('Opening of the exhibition “It Socks”','Az „It Socks” megnyitója'),tr('January 15, 18:00','január 15., 18:00')],[tr('Opening Tour','Tárlatvezetés'),tr('TBD','TBA')],[tr('Curators Talk','Kurátori beszélgetés'),tr('TBD','TBA')],[tr('Closing Event','Finisszázs'),tr('March 14','március 14.')]])}`;
   route();
 }
 all('.languages button').forEach(b => b.onclick = () => {
