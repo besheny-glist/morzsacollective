@@ -282,3 +282,43 @@ dl:last-child dt {text-transform:none}
 }
 .has-worm,.has-worm * {cursor:none!important}
 body:has(:is(button,a):hover) .worm i:not(:first-child) {opacity:.2;transition:opacity .2s .18s}
+
+/* Scanned paper underneath the artwork. Both textures scroll with the sheet. */
+@media screen and (forced-colors:none) {
+  :root {--paper:url("./pulp.webp") 0 0 / 600px 600px}
+  body {isolation:isolate}
+  [data-page=home] {position:relative}
+  body::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--paper);
+    opacity:.16;transition:opacity .42s;
+  }
+  [data-page=about-us]::before {background-color:#ffc4ca;background-blend-mode:multiply}
+  body.reading::before {opacity:.055}
+  [data-page=whats-on]::before {opacity:.12}
+
+  .hero::before,#people::before {
+    content:"";position:absolute;left:0;width:100%;height:clamp(36px,4vw,82px);
+    translate:0 -50%;pointer-events:none;
+    background:url("./crease.webp") center / max(100%,760px) 100% no-repeat;
+  }
+  .hero::before {top:calc(var(--top) - clamp(24px,4svh,62px));opacity:.48}
+  #people::before {top:-26px;opacity:.48;scale:-1 1;transition:opacity .32s}
+  .reading #people::before {opacity:0}
+  /* Let the crease wear away around the scroll cue on short screens. */
+  @media (max-height:740px), (min-aspect-ratio:7/4) {
+    .hero::before,#people::before {
+      mask-image:linear-gradient(to right,black 32%,transparent 48% 52%,black 68%);
+    }
+  }
+
+  /* A second ink pass, just out of register. */
+  .balloon > img:first-child {filter:drop-shadow(3.5px -2.5px 0 #f3aabb);opacity:.97}
+  .crop {box-shadow:-2px 2px 0 #fff,2px -2px 0 #89354e80;transition:box-shadow .32s}
+  .reading .crop {box-shadow:none}
+  .why .oval {box-shadow:-2px 2px 0 white}
+  .oval::before {
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:var(--paper);opacity:.17;pointer-events:none;
+  }
+}
