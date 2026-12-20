@@ -103,7 +103,7 @@ people.forEach(({name, instagram}, i) => {
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.setAttribute('aria-label', name + ' · Instagram @' + instagram);
-  link.innerHTML = caption('instagram'+i, '@'+instagram+' ↗', !nameAbove);
+  link.innerHTML = caption('instagram'+i, '@'+instagram, !nameAbove);
   member.onpointerenter = member.onpointermove = e => {
     if (e.pointerType === 'mouse' && !compact.matches && !pinned && active !== i && !previewing()) showProfile(i,false);
   };
