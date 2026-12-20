@@ -89,25 +89,40 @@ function caption(id, label, above = false) {
   const arc = above ? 'M 0 60 A 112 72 0 0 1 224 60' : 'M 0 60 A 112 72 0 0 0 224 60';
   return `<svg viewBox="0 0 224 120" aria-hidden="true"><path id="${id}" fill="none" d="${arc}"/><text dy="${above ? -3 : 10}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${label}</textPath></text></svg>`;
 }
-people.forEach(({name}, i) => {
+people.forEach(({name, instagram}, i) => {
+  const member = document.createElement('div');
+  member.className = 'member';
+  const nameAbove = [1,2,3].includes(i);
   const button = document.createElement('button');
   button.setAttribute('aria-label',name);
   button.setAttribute('aria-expanded','false');
-  button.innerHTML = `<span class="portrait"><span class="crop"><img alt="" src="./assets/${name.split(' ')[0]}.webp"></span>${caption('name'+i,name,[1,2,3].includes(i))}</span>`;
-  button.onpointerenter = button.onpointermove = e => {
+  button.innerHTML = `<span class="portrait"><span class="crop"><img alt="" src="./assets/${name.split(' ')[0]}.webp"></span>${caption('name'+i,name,nameAbove)}</span>`;
+  const link = document.createElement('a');
+  link.className = 'instagram';
+  link.href = 'https://www.instagram.com/' + instagram + '/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', name + ' · Instagram @' + instagram);
+  link.innerHTML = caption('instagram'+i, '@'+instagram+' ↗', !nameAbove);
+  member.onpointerenter = member.onpointermove = e => {
     if (e.pointerType === 'mouse' && !compact.matches && !pinned && active !== i && !previewing()) showProfile(i,false);
   };
-  button.onpointerleave = e => {
+  member.onpointerleave = e => {
     if (active === i && !pinned && e.pointerType === 'mouse') closeProfile();
   };
   button.onclick = e => {
     if (previewing() && e.detail) return meetTeam();
     if (previewing()) portraits.scrollIntoView({behavior:'instant'});
-    if (e.pointerType === 'mouse' && e.detail && matchMedia('(hover:hover)').matches && !compact.matches && active===i && !pinned) return;
+    if (active === i && !pinned) {
+      // Pin the preview without replaying the entrance animations.
+      pinProfile(i);
+      return;
+    }
     if (active === i && pinned) closeProfile();
     else showProfile(i,true);
   };
-  team.append(button);
+  member.append(button, link);
+  team.append(member);
 });
 function randomDrift(el, direction) {
   const period = 5.5 + Math.random() * 3.5;
@@ -119,10 +134,16 @@ function randomDrift(el, direction) {
   el.style.setProperty('--dx', signed(.6) + '%');
   el.style.setProperty('--dy', signed(2) + '%');
 }
+function pinProfile(i) {
+  pinned = true;
+  document.body.classList.add('locked');
+  all('.team button').forEach((b,j) => b.inert = i !== j);
+  team.children[i].querySelector('a').focus({preventScroll:true});
+}
 function showProfile(i, lock) {
   if (active < 0) savedY = scrollY;
   active = i;
-  pinned = lock;
+  pinned = false;
   const texts = hu ? hungarian[i] : people[i].en;
   // Always start one of the three ovals in the opposite direction.
   const counter = Math.floor(Math.random() * texts.length);
@@ -134,14 +155,14 @@ function showProfile(i, lock) {
   });
   all('.team button').forEach((b,j) => {
     b.setAttribute('aria-expanded', i === j);
-    b.inert = i !== j && lock;
+    b.inert = false;
   });
   profile.hidden = false;
   document.body.classList.add('reading');
-  document.body.classList.toggle('locked',lock);
+  document.body.classList.remove('locked');
   $('#about-us').dataset.person = i;
   if (compact.matches) window.scrollTo({top:0,behavior:'instant'});
-  if (lock) $('.bio button').focus({preventScroll:true});
+  if (lock) pinProfile(i);
 }
 function closeProfile() {
   if (active < 0) return;
@@ -151,7 +172,7 @@ function closeProfile() {
   profile.hidden = true;
   all('.team button').forEach(b => { b.inert = false; b.setAttribute('aria-expanded','false'); });
   if (pinned) {
-    team.children[old].focus({preventScroll:true});
+    team.children[old].querySelector('button').focus({preventScroll:true});
     window.scrollTo({top:savedY,behavior:'instant'});
   }
   pinned = false;

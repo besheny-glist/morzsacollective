@@ -99,30 +99,39 @@ body.reading {--bg:#000;color:white}
 }
 .paused .meet::after {animation:none}
 #people {position:relative;height:100dvh;min-height:540px;outline:none}
-.team button {position:absolute;left:var(--x);top:var(--y);width:min(22vw,36vh);aspect-ratio:1.87;translate:-50% -50%;transform:rotate(var(--angle));border-radius:50%;transition:opacity .32s}
-.team button:nth-child(1){--x:21%;--y:30%;--angle:22deg;--delay:-1s}
-.team button:nth-child(2){--x:19%;--y:69%;--angle:-36deg;--delay:-4s}
-.team button:nth-child(3){--x:41%;--y:69%;--angle:33deg;--delay:-2s}
-.team button:nth-child(4){--x:57%;--y:37%;--angle:-36deg;--delay:-6s}
-.team button:nth-child(5){--x:79%;--y:76%;--angle:33deg;--delay:-3s}
-.team button:nth-child(6){--x:81%;--y:27%;--angle:-36deg;--delay:-5s}
+.member {position:absolute;left:var(--x);top:var(--y);width:min(22vw,36vh);aspect-ratio:1.87;translate:-50% -50%;transform:rotate(var(--angle));border-radius:50%;transition:opacity .32s}
+.member:nth-child(1){--x:21%;--y:30%;--angle:22deg;--delay:-1s}
+.member:nth-child(2){--x:19%;--y:69%;--angle:-36deg;--delay:-4s}
+.member:nth-child(3){--x:41%;--y:69%;--angle:33deg;--delay:-2s}
+.member:nth-child(4){--x:57%;--y:30%;--angle:-36deg;--delay:-6s}
+.member:nth-child(5){--x:79%;--y:76%;--angle:33deg;--delay:-3s}
+.member:nth-child(6){--x:81%;--y:27%;--angle:-36deg;--delay:-5s}
+.member button {position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.member button[aria-expanded=false] + .instagram {visibility:hidden}
+.member button[aria-expanded=true] + .instagram {animation:appear .32s both}
+.instagram {position:absolute;inset:0;pointer-events:none;color:var(--pink);border-radius:50%}
+.instagram svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;font:500 13px var(--display)}
+/* Extend the tap target across the gap between the caption and portrait. */
+.instagram path {stroke:transparent;stroke-width:44;pointer-events:visibleStroke}
+.instagram text {pointer-events:visiblePainted}
+.instagram:hover,.instagram:focus-visible {color:white}
 .portrait,.crop,.portrait svg,.crop img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #about-us {--drift-amplitude:1.1}
-.portrait {--dx:.6%;--dy:2%;--spin:1.3deg;animation:drift 7s var(--delay) ease-in-out infinite alternate}
+.portrait,.instagram svg {--dx:.6%;--dy:2%;--spin:1.3deg;animation:drift 7s var(--delay) ease-in-out infinite alternate}
 .crop {border-radius:50%;overflow:hidden}
 .crop img {
   left:50%;top:50%;width:var(--width,105%);height:auto;
   transform:translate(-50%,-50%) rotate(calc(var(--turn,0deg) - var(--angle))) translate(var(--offset));
 }
-.team button:nth-child(1) img {--turn:-90deg;--width:131%;--offset:-10%,6%}
-.team button:nth-child(2) img {--offset:8%,0%}
-.team button:nth-child(3) img {--offset:0%,13%}
-.team button:nth-child(4) img {--width:203%;--offset:6%,-3%}
-.team button:nth-child(5) img {--offset:3%,0%}
-.team button:nth-child(6) img {--width:122%;--offset:12%,16%}
+.member:nth-child(1) img {--turn:-90deg;--width:131%;--offset:-10%,6%}
+.member:nth-child(2) img {--offset:8%,0%}
+.member:nth-child(3) img {--offset:0%,13%}
+.member:nth-child(4) img {--width:203%;--offset:6%,-3%}
+.member:nth-child(5) img {--offset:3%,0%}
+.member:nth-child(6) img {--width:122%;--offset:12%,16%}
 .portrait svg {overflow:visible;fill:currentColor;font:500 13px var(--display)}
-.reading .team button[aria-expanded=false] {opacity:0;pointer-events:none}
-.reading .team button[aria-expanded=true] {z-index:2}
+.reading .member:has(button[aria-expanded=false]) {opacity:0;pointer-events:none}
+.reading .member:has(button[aria-expanded=true]) {z-index:2}
 .profile {position:absolute;inset:0;pointer-events:none;color:black}
 .bubble {position:absolute;display:grid;place-items:center;text-align:center;translate:-50% -50%;isolation:isolate;animation:appear .38s var(--reveal,0s) both}
 .oval {
@@ -155,7 +164,7 @@ body.reading {--bg:#000;color:white}
 [data-person="3"] .hobbies,[data-person="5"] .hobbies {left:18%;top:73%}
 .close {border:1px solid;border-radius:50%;width:40px;height:40px;color:black;background:white;position:absolute;top:0;right:13%;pointer-events:auto}
 body:not(.locked) .bio button {display:none}
-.paused .portrait,.paused .oval {animation:none}
+.paused .portrait,.paused .instagram svg,.paused .oval {animation:none}
 
 [data-person="2"] .why.long {left:76%;width:46%;--tilt:3deg;height:36%}
 @media(max-width:900px),(max-aspect-ratio:11/10){
@@ -163,11 +172,11 @@ body:not(.locked) .bio button {display:none}
   .reading .team-intro {display:none}
   #people {height:auto;min-height:100dvh;padding:78px 0 64px}
   .team {display:grid;gap:18vw}
-  .team button {position:relative;translate:none;top:auto;left:auto;width:60vw;margin-left:8%}
-  .team button:nth-child(2),.team button:nth-child(5) {margin-left:39%}
-  .team button:nth-child(3){margin-left:27%}
-  .reading .team button[aria-expanded=false]{display:none}
-  .reading .team button[aria-expanded=true]{margin:4vw auto 11vw}
+  .member {position:relative;translate:none;top:auto;left:auto;width:60vw;margin-left:8%}
+  .member:nth-child(2),.member:nth-child(5) {margin-left:39%}
+  .member:nth-child(3){margin-left:27%}
+  .reading .member:has(button[aria-expanded=false]){display:none}
+  .reading .member:has(button[aria-expanded=true]){margin:8vw auto 18vw}
   .profile {position:relative;display:grid;gap:15vw;padding:4vw 0}
   #about-us .bubble {position:relative;translate:none;left:auto;top:auto;width:114%;margin-left:-9%;padding:16vw 0;height:auto;--tilt:-8deg}
   #about-us .bubble p {font-size:clamp(12px,3vw,19px);width:69%}

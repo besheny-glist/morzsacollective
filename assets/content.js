@@ -1,6 +1,7 @@
 export const people = [
   {
     "name": "polina kuprina",
+    "instagram": "polinkuprin",
     "en": [
       "I’m an artist, photographer and curator. I work with images, objects and archives, exploring memory, fragmentation and displacement. I have a soft spot for the overlooked, the unfinished and the slightly absurd. I love working in a team, dreaming up ideas, making things together and simply spending time with people who enjoy art. I’m drawn to DIY culture, independent initiatives and finding unexpected ways to make and show art.",
       "A desire to do something independently, collectively and on our own terms. To find like-minded people, share ideas & experiment.",
@@ -9,6 +10,7 @@ export const people = [
   },
   {
     "name": "emili pálinkás-szűcs",
+    "instagram": "palszem",
     "en": [
       "Born and based in Budapest, I find inspiration in the city, its everyday life, and the little things that tend to go unnoticed. My practice spans installation, video, sound, and performance, though I occasionally turn my attention to more important matters, like figuring out what to cook or bake next.",
       "Kate! Also I’ve been feeling a little lost artistically since finishing university, so I’d like to stay connected to the art scene, keep making things, meet new people, and be part of a community. My diploma project sparked a fascination with windows that hasn’t really gone away, so I’m happy to have an excuse to channel that interest into something creative again.",
@@ -17,6 +19,7 @@ export const people = [
   },
   {
     "name": "ekaterina egorova",
+    "instagram": "besheny_glist",
     "en": [
       "I love wandering through real and imaginary worlds, observing and noticing small details along the way. I enjoy analogue photography, cinema, video games and hours of walking with my dog. I value solitude and often work at night, when the world is asleep and I can think without interruptions.",
       "I wanted to do more things in physical spaces in Budapest, and I already loved Fény Market — give me any excuse to go there and have a lángos. I also missed working creatively with other people, and MORZSA gave me the opportunity to do that with a wonderful group of women. The glass display format itself intrigues me. I like the idea of collectively taking care of a tiny piece of Budapest, bringing it to life and creating opportunities for artists to share their work. I'm also excited to meet new people and see what grows out of these encounters.",
@@ -25,6 +28,7 @@ export const people = [
   },
   {
     "name": "kymbat muktarbekova",
+    "instagram": "thekyrgyzdiary",
     "en": [
       "I am a photographer and visual artist born in the Issyk-Kul region of the Kyrgyz Republic and currently based in Budapest. Working with both digital and analogue photography. Alongside my photography, I am developing my skills in curating and gallery management, learning how to organise exhibitions and manage an independent exhibition space. I enjoy spending time in nature and have a particular love for mountains. Enjoy running, chess and coffee.",
       "Love for art (Polina brought me in fact), meeting with different artists, new experience, learning, curating possibilities.",
@@ -33,6 +37,7 @@ export const people = [
   },
   {
     "name": "evgenia hilman",
+    "instagram": "evgenia.hilman",
     "en": [
       "I like long walks in nature, brutalist buildings, and anything that looks like it shouldn't go together until it does. I've been known to plan entire weekends around one performance. A warm croissant and a coffee can easily take care of the rest.",
       "My burnout. I wanted to help make something that could bring people a little joy and give them a break from their everyday routine, even just for a moment.",
@@ -41,6 +46,7 @@ export const people = [
   },
   {
     "name": "maria strelnikova",
+    "instagram": "s__marrria__s",
     "en": [
       "I’m a Budapest-based curator and cultural practitioner with a background in sociology and art management. I’m slightly allergic to snobbery and like art best when it brings different people together. When I’m not visiting exhibitions, you’ll probably find me wandering around Városliget with my dog and watching birds. Green woodpeckers are my personal favourites.",
       "I was drawn to the idea of working in an unconventional space where so many different people cross paths every day. I also wanted to contribute to making Budapest’s art scene more diverse and accessible. Morzsa is my first experience of being part of a creative collective, and I’m excited to see how we can bring our different perspectives and strengths together to create something meaningful and unexpected.",
